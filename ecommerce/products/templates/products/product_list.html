@@ -1,0 +1,43 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MyShop</title>
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<nav class="navbar">
+<div class="logo">
+<a href="/">MyShop</a>
+</div>
+
+<ul class="nav-links">
+<li><a href="/">Home</a></li>
+<li><a href="/cart/">Cart</a></li>
+<li><a href="/orders/">Orders</a></li>
+<li><a href="/login/">Login</a></li>
+</ul>
+</nav>
+
+<h1 class="page-title">Trending Products</h1>
+
+<div class="products-grid">
+{% for product in products %}
+<div class="product-card">
+<h3>{{ product.name }}</h3>
+
+<img src="{{ product.image.url }}" alt="{{ product.name }}">
+
+<p class="price">₹{{ product.price }}</p>
+
+<a href="/product/{{ product.id }}/" class="btn">View Product</a>
+<a href="/cart/add/{{ product.id }}/" class="btn">Add To Cart</a>
+</div>
+{% endfor %}
+</div>
+
+</body>
+</html>
